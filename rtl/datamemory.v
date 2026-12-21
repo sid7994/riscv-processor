@@ -1,14 +1,10 @@
-// Data memory. REWRITTEN 2026-11-29:
-// - was driven by TWO always blocks (a race in simulation and a
-//   multiple-driver problem for synthesis). Now a single write block.
-// - the old block that forced D_Memory[17]=56 and D_Memory[15]=65 on
-//   EVERY clock is gone; those values now live in an initial block,
-//   so a store to address 15 or 17 is no longer overwritten.
-// - LB/LH/LBU/LHU and SB/SH are now actually implemented (funct3
-//   input added); before, every load/store moved a full word.
-// NOTE: like the original, the byte address is used directly as the
-// word index, so the demo program's addresses (15, 17, 20, 54, 56)
-// keep working unchanged.
+// Data memory: 64 words, combinational read, clocked write.
+// Supports LB/LH/LW/LBU/LHU and SB/SH/SW via funct3; sub-word
+// accesses use the low byte/halfword of the addressed word.
+// NOTE: the byte address is used directly as the word index
+// (no >>2), so addresses are effectively word numbers 0-63 and
+// must stay in that range. Two locations are preloaded for the
+// demo program: D_Memory[15]=65, D_Memory[17]=56.
 module datamemory(
     input clk,
     input rst,

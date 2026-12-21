@@ -1,16 +1,10 @@
-// Instruction memory. REWRITTEN 2026-11-29:
-// - the program is now loaded in an initial block instead of on
-//   every clock edge, so it exists from t=0 (before, the first fetch
-//   read an empty memory and the PC went x). Reset no longer clears it.
-// - memory enlarged to 256 entries so the post-JAL test code at
-//   addresses 132-168 fits.
-// - FIXED encodings: I_Mem[48] "xori" was really ORI (funct3 110 -> 100);
-//   I_Mem[64] "srai" was really SRLI (funct7 0000000 -> 0100000);
-//   I_Mem[108] auipc immediate was 5, not 20; I_Mem[112] jal encoding
-//   was garbled (rebuilt for offset 20).
-// - I_Mem[0] is now "addi x0, x0, 99": a write to x0 must be ignored.
-// - beq at 96 now jumps +8 to the lui at 104; the U/J instructions
-//   are uncommented, and a BNE/BLT test block follows the JAL at 132.
+// Instruction memory: 256 words, loaded with the demo program
+// in an initial block (present from t=0; reset does not clear
+// it). NOTE: the PC byte address is used directly as the word
+// index (no >>2), so instructions sit at indices 0, 4, 8, ...
+// and the reachable program space is byte addresses 0-255.
+// The demo program exercises R/I/load/store/branch/U/J types,
+// including BNE/BLT and JALR blocks after the JAL at 112.
 module instructionmemory
 (rst, clk, read_address, instruction_out);
 

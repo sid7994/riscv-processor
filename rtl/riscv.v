@@ -1,6 +1,5 @@
-// Program counter. FIXED 2026-11-29: the PC now starts at 0 from an
-// initial block, so the CPU starts even without a reset pulse
-// (before this fix the PC was x until the first reset).
+// Program counter: starts at 0 (initial block), synchronous
+// load of pc_in, asynchronous reset to 0.
 module programcounter(
     input clk,
     input rst,

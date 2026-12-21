@@ -1,9 +1,5 @@
-// Immediate generator. FIXED 2026-11-29:
-// - B-type and J-type immediates were 31 bits (instr[31] was dropped,
-//   so branch offsets came out half the intended value and negative
-//   offsets broke). Both are now the full 32 bits.
-// - JALR (1100111) was missing from the case list, so its immediate
-//   came out as 0. It now shares the I-type line.
+// Immediate generator: sign-extends I/S/B/J immediates and
+// forms the U-type immediate ({imm[31:12], 12'b0}).
 module immediategenerator(
     input  [31:0] instruction,
     output reg [31:0] imm_out

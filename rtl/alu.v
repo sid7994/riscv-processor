@@ -1,5 +1,4 @@
-// 32-bit ALU, RISC-V style. FIXED 2026-11-29: added SLTU (1001),
-// which the original was missing (it silently returned ADD).
+// 32-bit ALU. Operation select (ALUcontrol_In):
 //   0000 ADD   0001 SUB   0010 AND   0011 OR    0100 XOR
 //   0101 SLL   0110 SRL   0111 SRA   1000 SLT   1001 SLTU
 module alu(

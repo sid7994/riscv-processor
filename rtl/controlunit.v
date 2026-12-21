@@ -1,9 +1,8 @@
-// Main control unit. REWRITTEN 2026-11-29:
-// - branches now use ALUOp=01 (SUB) instead of 11, so the Zero flag
-//   actually means "rs1 == rs2" (the old 11 had no alucontrol case
-//   and silently defaulted to ADD, breaking every branch);
-// - added a Jump output and JALR (1100111) and AUIPC (0010111) cases;
-// - blocking assignments in this combinational block (was <=).
+// Main control unit: decodes the opcode into datapath control
+// signals. ALUOp encoding (see alucontrol.v): 00 = ADD (address /
+// jump / U-type), 01 = SUB (branch compare), 10 = R-type,
+// 11 = I-type ALU. I-type gets its own ALUOp because its
+// funct7 field is really imm[11:5] and must not be decoded.
 module controlunit(
     input  [6:0] opcode,
     output reg RegWrite,
@@ -26,7 +25,7 @@ module controlunit(
                 RegWrite = 1'b1; ALUOp = 2'b10;
             end
             7'b0010011: begin               // I-type ALU
-                RegWrite = 1'b1; ALUSrc = 1'b1; ALUOp = 2'b10;
+                RegWrite = 1'b1; ALUSrc = 1'b1; ALUOp = 2'b11;
             end
             7'b0000011: begin               // Load
                 RegWrite = 1'b1; ALUSrc = 1'b1; MemToReg = 1'b1;

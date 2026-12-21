@@ -1,21 +1,13 @@
-// Top module: single-cycle RV32I CPU. REWRITTEN 2026-11-29:
-// - Next-PC logic is now one priority block instead of only
-//   "Branch & Zero": JALR -> (rs1 + imm) & ~1, JAL -> PC + J-imm,
-//   taken branch -> PC + B-imm, otherwise PC + 4. The old pcmux
-//   (pcmux.v) is no longer instantiated.
-// - Branch decision now uses funct3 (BEQ/BNE/BLT/BGE/BLTU/BGEU),
-//   not just Zero. The ALU runs SUB for branches (control fix),
-//   so Zero means rs1 == rs2.
-// - Writeback is now one block: JAL/JALR write PC+4, LUI writes the
-//   immediate, AUIPC writes PC+imm, LW writes memory data, the rest
-//   write the ALU result. The old mux2to1datamemory is no longer
-//   instantiated (both mux files are kept in the folder, unused).
-// - Data memory now receives funct3, so LB/LH/SB/SH work.
-// Debug outputs added 2026-11-29: the original top had only clk/rst
-// ports, so Vivado synthesis optimised the whole CPU away (0 LUTs,
-// 0 registers). These outputs expose the datapath, so synthesis
-// keeps the logic and report_utilization shows real numbers. They
-// do not change CPU behaviour; tb_fixed still passes 17/17 + 13/13.
+// Top module: single-cycle RV32I CPU (one instruction per clock).
+// Next-PC priority: JALR -> (rs1 + imm) & ~1, JAL -> PC + J-imm,
+// taken branch -> PC + B-imm, otherwise PC + 4. Branch decision
+// uses funct3 (BEQ/BNE/BLT/BGE/BLTU/BGEU); the ALU runs SUB for
+// branches, so Zero means rs1 == rs2. Writeback: JAL/JALR write
+// PC+4, LUI writes the immediate, AUIPC writes PC+imm, loads
+// write memory data, everything else writes the ALU result.
+// pcmux.v and mux2to1datamemory.v are kept in rtl/ but unused.
+// The o_* debug outputs expose the datapath so synthesis does
+// not optimise the CPU away; they do not affect behaviour.
 module topmodule(
     input clk, rst,
     output [31:0] o_pc,    // current PC

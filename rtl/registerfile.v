@@ -1,12 +1,8 @@
-// Register file. FIXED 2026-11-29:
-// - the reset no longer wipes the registers: the demo program depends
-//   on the preset values below, and the old reset cleared them, so
-//   the program could never run with its intended data. Reset now
-//   only restarts the PC (see riscv.v); the rst input is kept for
-//   interface compatibility.
-// - writes to x0 are now ignored (x0 is hardwired to 0 in RISC-V);
-//   reads of x0 always return 0.
-// - non-blocking assignments in the clocked block (was blocking =).
+// Register file: 32 x 32-bit, combinational reads, clocked
+// write. x0 is hardwired to 0 (writes ignored, reads return 0).
+// Registers are preloaded with demo values in an initial block
+// and reset does not clear them (rst kept for interface
+// compatibility; reset only restarts the PC).
 module registerfile
 (clk, rst, RegWrite, Rs1, Rs2, Rd, Write_data, read_data1, read_data2);
 input clk, rst, RegWrite;
