@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // 32-bit ALU. Operation select (ALUcontrol_In):
 //   0000 ADD   0001 SUB   0010 AND   0011 OR    0100 XOR
 //   0101 SLL   0110 SRL   0111 SRA   1000 SLT   1001 SLTU

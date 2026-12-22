@@ -1,5 +1,4 @@
-`timescale 1ns / 1ps
-
+`timescale 1ns/1ps
 module mux2to1(
  input [31:0] input0,   
     input [31:0] input1,   

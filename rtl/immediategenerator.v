@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // Immediate generator: sign-extends I/S/B/J immediates and
 // forms the U-type immediate ({imm[31:12], 12'b0}).
 module immediategenerator(

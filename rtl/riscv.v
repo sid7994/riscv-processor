@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // Program counter: starts at 0 (initial block), synchronous
 // load of pc_in, asynchronous reset to 0.
 module programcounter(

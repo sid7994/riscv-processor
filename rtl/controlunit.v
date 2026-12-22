@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // Main control unit: decodes the opcode into datapath control
 // signals. ALUOp encoding (see alucontrol.v): 00 = ADD (address /
 // jump / U-type), 01 = SUB (branch compare), 10 = R-type,

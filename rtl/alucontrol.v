@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // ALU control: maps ALUOp + funct3/funct7 to the ALU operation.
 //   ALUOp = 00: ADD (load/store address, JAL/JALR/LUI/AUIPC)
 //   ALUOp = 01: SUB (branches; Zero then means rs1 == rs2)

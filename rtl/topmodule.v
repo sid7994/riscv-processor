@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // Top module: single-cycle RV32I CPU (one instruction per clock).
 // Next-PC priority: JALR -> (rs1 + imm) & ~1, JAL -> PC + J-imm,
 // taken branch -> PC + B-imm, otherwise PC + 4. Branch decision
@@ -5,7 +6,6 @@
 // branches, so Zero means rs1 == rs2. Writeback: JAL/JALR write
 // PC+4, LUI writes the immediate, AUIPC writes PC+imm, loads
 // write memory data, everything else writes the ALU result.
-// pcmux.v and mux2to1datamemory.v are kept in rtl/ but unused.
 // The o_* debug outputs expose the datapath so synthesis does
 // not optimise the CPU away; they do not affect behaviour.
 module topmodule(
@@ -18,13 +18,6 @@ module topmodule(
     output [31:0] o_reg1   // rs1 register value
 );
 
-assign o_pc    = pc_out_wire;
-assign o_instr = decode_wire;
-assign o_alu   = WB_wire;
-assign o_wb    = WB_data_wire;
-assign o_mem   = read_data_wire;
-assign o_reg1  = read_data1;
-
 wire [31:0] pc_out_wire, pc_next_wire, decode_wire, read_data1, regtomux,
             WB_wire, branch_target, immgen_wire, muxtoAlu, read_data_wire;
 reg  [31:0] pc_wire, WB_data_wire;
@@ -33,6 +26,14 @@ wire [1:0] ALUOp_wire;
 wire [3:0] ALUcontrol_wire;
 wire [2:0] funct3 = decode_wire[14:12];
 wire [6:0] opcode = decode_wire[6:0];
+
+assign o_pc    = pc_out_wire;
+assign o_instr = decode_wire;
+assign o_alu   = WB_wire;
+assign o_wb    = WB_data_wire;
+assign o_mem   = read_data_wire;
+assign o_reg1  = read_data1;
+
 
 // Program Counter
 programcounter PC(.clk(clk), .rst(rst), .pc_in(pc_wire), .pc_out(pc_out_wire));

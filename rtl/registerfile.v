@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // Register file: 32 x 32-bit, combinational reads, clocked
 // write. x0 is hardwired to 0 (writes ignored, reads return 0).
 // Registers are preloaded with demo values in an initial block

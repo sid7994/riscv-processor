@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // Instruction memory: 256 words, loaded with the demo program
 // in an initial block (present from t=0; reset does not clear
 // it). NOTE: the PC byte address is used directly as the word
@@ -13,7 +14,9 @@ input [31:0] read_address;
 output [31:0] instruction_out;
 reg [31:0] I_Mem [255:0];
 integer k;
-assign instruction_out = I_Mem[read_address];
+// Mask to array bounds: word-index behaviour kept, OOB wraps
+// instead of fetching X.
+assign instruction_out = I_Mem[read_address[7:0]];
 
 initial begin
     for (k = 0; k < 256; k = k + 1)
