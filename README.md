@@ -51,6 +51,8 @@ Known limits of this design:
 - `docs/` — team presentation (PDF)
 - `images/` — block diagram and simulation waveform
 
+Verified in **Vivado 2022.2 xsim** on 22 Dec 2026: `tb_full` 79/79 PASS.
+
 ## Run the simulation (Icarus Verilog)
 
 ```bash
