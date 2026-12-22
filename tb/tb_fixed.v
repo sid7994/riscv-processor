@@ -1,4 +1,5 @@
-// Testbench for the FIXED miniproject CPU (topmodule in fixed_all/).
+`timescale 1ns/1ps
+// Testbench for the miniproject CPU (topmodule in rtl/).
 // Phase 1: run with no reset at all (PC starts at 0 by itself).
 // Phase 2: pulse reset and run again - the program must give the
 // same results, because reset no longer wipes the register presets.
@@ -7,7 +8,6 @@
 //   x4=6  x5=82028 (auipc)  x6=3  x7=9  x8=56  x9=65
 //   x13=105  x22=82  dmem[20]=30 (sb)  dmem[54]=20 (sh)  dmem[56]=20 (sw)
 //   x10=5, x11=180 (JALR return), x12=42 (JALR landing proof)
-`timescale 1ns/1ps
 
 module tb_fixed;
     reg clk = 0;

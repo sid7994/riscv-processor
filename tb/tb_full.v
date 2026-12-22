@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // tb_full: self-checking testbench covering every instruction this
 // CPU implements: R-type add/sub/and/or/xor/sll/srl/sra/slt/sltu,
 // I-type addi/andi/ori/xori/slti/sltiu (including negative and
@@ -14,7 +15,6 @@
 // Byte addresses are word indexes in both memories (e.g. lw 4(x1)
 // reads index x1+4); the load/store phase checks that behaviour
 // as-is. Each check prints PASS/FAIL with expected vs got.
-`timescale 1ns/1ps
 
 module tb_full;
     reg clk = 0;
