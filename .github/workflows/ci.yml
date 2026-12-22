@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: Run full-instruction testbench (tb_full)
+        run: |
+          iverilog -o /tmp/tb_full.vvp rtl/*.v tb/tb_full.v
+          vvp /tmp/tb_full.vvp | tee /tmp/tb_full.log
+          grep -q "79 passed" /tmp/tb_full.log
+          grep -q "ALL CHECKS PASSED" /tmp/tb_full.log
+          ! grep -q "FAIL" /tmp/tb_full.log
